@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "Dashboard de Rendimiento Académico";
+}
+
+<div class="container-fluid">
+    <!-- Header Personalizado -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white" style="background: linear-gradient(45deg, #007bff, #6610f2);">
+                <div class="card-body">
+                    <h1 class="display-4">📊 Dashboard de Rendimiento</h1>
+                    <p class="lead">Análisis integral del desempeño estudiantil</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjetas de Resumen -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h3>@ViewBag.TotalAlumnos</h3>
+                    <p>Total Estudiantes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h3>@ViewBag.TotalMaterias</h3>
+                    <p>Materias Activas</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h3>@ViewBag.PromedioGeneral.ToString("F1")</h3>
+                    <p>Promedio General</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body text-center">
+                    <h3>@ViewBag.MejorPromedio.ToString("F1")</h3>
+                    <p>Mejor Calificación</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Rendimiento con Diseño Único -->
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">🏆 Ranking de Excelencia Académica</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Estudiante</th>
+                            <th>📚 Materias Cursadas</th>
+                            <th>⭐ Promedio General</th>
+                            <th>📈 Estado Académico</th>
+                            <th>🎯 Nivel de Desempeño</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int ranking = 1;
+                            foreach (var item in ViewBag.Promedios)
+                            {
+                                <tr class="@GetRowClass(item.Promedio)">
+                                    <td>
+                                        @if (ranking <= 3)
+                                        {
+                                            <span class="badge bg-warning text-dark">@ranking°</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@ranking°</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <strong>@item.Alumno.NombreCompleto</strong>
+                                        <br>
+                                        <small class="text-muted">@item.Alumno.Email</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary rounded-pill">@item.TotalMaterias</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 25px;">
+                                            <div class="progress-bar @GetProgressBarClass(item.Promedio)"
+                                                 role="progressbar"
+                                                 style="width: @(item.Promedio)%"
+                                                 aria-valuenow="@item.Promedio"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                <strong>@item.Promedio.ToString("F1")</strong>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @Html.Raw(GetEstadoBadge(item.Promedio))
+                                    </td>
+                                    <td>
+                                        @GetNivelDesempeno(item.Promedio)
+                                    </td>
+                                </tr>
+                                ranking++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráfico de Distribución (Simulado) -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📋 Distribución de Calificaciones</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="distribucionChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">🎓 Métricas de Rendimiento</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Estudiantes Sobresalientes (90-100)
+                            <span class="badge bg-success rounded-pill">@ViewBag.Sobresalientes</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Buen Rendimiento (70-89)
+                            <span class="badge bg-info rounded-pill">@ViewBag.BuenRendimiento</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Necesita Mejorar (60-69)
+                            <span class="badge bg-warning rounded-pill">@ViewBag.NecesitaMejorar</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Bajo Rendimiento (0-59)
+                            <span class="badge bg-danger rounded-pill">@ViewBag.BajoRendimiento</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones de Acción -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a asp-action="Index" class="btn btn-outline-primary btn-lg me-2">
+                👥 Gestionar Estudiantes
+            </a>
+            <a asp-controller="Expedientes" asp-action="Index" class="btn btn-outline-success btn-lg me-2">
+                📁 Ver Expedientes
+            </a>
+            <button onclick="window.print()" class="btn btn-outline-dark btn-lg">
+                🖨️ Generar Reporte
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Funciones de ayuda para personalizar -->
+@functions {
+    public string GetRowClass(decimal promedio)
+    {
+        if (promedio >= 90) return "table-success";
+        if (promedio >= 70) return "table-info";
+        if (promedio >= 60) return "table-warning";
+        return "table-danger";
+    }
+
+    public string GetProgressBarClass(decimal promedio)
+    {
+        if (promedio >= 90) return "bg-success";
+        if (promedio >= 70) return "bg-info";
+        if (promedio >= 60) return "bg-warning";
+        return "bg-danger";
+    }
+
+    public string GetEstadoBadge(decimal promedio)
+    {
+        if (promedio >= 70) return "<span class='badge bg-success'>✓ Excelente</span>";
+        if (promedio >= 60) return "<span class='badge bg-warning'>⚠ Regular</span>";
+        return "<span class='badge bg-danger'>✗ Necesita Apoyo</span>";
+    }
+
+    public string GetNivelDesempeno(decimal promedio)
+    {
+        if (promedio >= 90) return "🏅 Sobresaliente";
+        if (promedio >= 80) return "⭐ Excelente";
+        if (promedio >= 70) return "👍 Bueno";
+        if (promedio >= 60) return "⚠️ Regular";
+        return "❌ Crítico";
+    }
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Simulación de gráfico
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('distribucionChart');
+            if (ctx) {
+                const distribucionChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Sobresalientes', 'Buen Rendimiento', 'Necesita Mejorar', 'Bajo Rendimiento'],
+                        datasets: [{
+                            data: [
+                                @ViewBag.Sobresalientes,
+                                @ViewBag.BuenRendimiento,
+                                @ViewBag.NecesitaMejorar,
+                                @ViewBag.BajoRendimiento
+                            ],
+                            backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

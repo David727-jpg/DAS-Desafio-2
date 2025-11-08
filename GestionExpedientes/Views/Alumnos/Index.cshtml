@@ -1,0 +1,300 @@
+﻿@model IEnumerable<GestionExpedientes.Models.Alumno>
+
+@{
+    ViewData["Title"] = "Gestión de Estudiantes";
+}
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white" style="background: linear-gradient(45deg, #6a11cb, #2575fc);">
+                <div class="card-body py-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold">👥 Gestión de Estudiantes</h1>
+                            <p class="mb-0">Administra el registro académico de los estudiantes del Colegio San José</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="bg-white bg-opacity-25 rounded-pill px-4 py-2 d-inline-block">
+                                <h4 class="mb-0">@Model.Count()</h4>
+                                <small>Estudiantes Registrados</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Acciones -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group" role="group">
+                    <a asp-action="Create" class="btn btn-success btn-lg">
+                        <i class="fas fa-user-plus"></i> Nuevo Estudiante
+                    </a>
+                    <a asp-action="Promedios" class="btn btn-info btn-lg">
+                        <i class="fas fa-chart-bar"></i> Ver Dashboard
+                    </a>
+                </div>
+                <div class="w-25">
+                    <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="🔍 Buscar estudiante...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Vista de Tarjetas -->
+    <div class="row" id="cardsView">
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4 student-card">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-header bg-transparent border-0 pt-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="student-avatar bg-primary rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                @item.Nombre[0]@item.Apellido[0]
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-warning" asp-action="Edit" asp-route-id="@item.AlumnoId">
+                                            <i class="fas fa-edit me-2"></i>Editar
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-info" asp-action="Details" asp-route-id="@item.AlumnoId">
+                                            <i class="fas fa-eye me-2"></i>Detalles
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.AlumnoId">
+                                            <i class="fas fa-trash me-2"></i>Eliminar
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold text-dark">@item.NombreCompleto</h5>
+                        <p class="card-text text-muted mb-2">
+                            <i class="fas fa-envelope me-2"></i>@(item.Email ?? "Sin email")
+                        </p>
+                        <p class="card-text text-muted mb-3">
+                            <i class="fas fa-calendar me-2"></i>Registro: @item.FechaRegistro.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <!-- Información Académica -->
+                        <div class="academic-info bg-light rounded p-3 mb-3">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Materias</small>
+                                    <strong class="text-primary">@item.Expedientes.Count</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Promedio</small>
+                                    <strong class="text-success">
+                                        @(item.Expedientes.Any() ? item.Expedientes.Average(e => e.NotaFinal).ToString("F1") : "N/A")
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="d-grid gap-2">
+                            <a asp-action="Details" asp-route-id="@item.AlumnoId"
+                               class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-portrait me-2"></i>Ver Perfil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Vista de Tabla -->
+    <div class="row d-none" id="tableView">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">📋 Vista de Tabla</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>Email</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Materias</th>
+                                    <th>Promedio</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="student-avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center text-white me-3"
+                                                     style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                                    @item.Nombre[0]@item.Apellido[0]
+                                                </div>
+                                                <strong>@item.NombreCompleto</strong>
+                                            </div>
+                                        </td>
+                                        <td>@(item.Email ?? "N/A")</td>
+                                        <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <span class="badge bg-primary rounded-pill">@item.Expedientes.Count</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success">
+                                                @(item.Expedientes.Any() ? item.Expedientes.Average(e => e.NotaFinal).ToString("F1") : "N/A")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Edit" asp-route-id="@item.AlumnoId" class="btn btn-outline-warning">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a asp-action="Details" asp-route-id="@item.AlumnoId" class="btn btn-outline-info">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.AlumnoId" class="btn btn-outline-danger">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Switch de Vista -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-primary active" id="cardsViewBtn">
+                    <i class="fas fa-th-large me-2"></i>Tarjetas
+                </button>
+                <button type="button" class="btn btn-outline-primary" id="tableViewBtn">
+                    <i class="fas fa-table me-2"></i>Tabla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estado Vacío -->
+    @if (!Model.Any())
+    {
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <div class="card border-0">
+                    <div class="card-body py-5">
+                        <i class="fas fa-users fa-5x text-muted mb-4"></i>
+                        <h3 class="text-muted">No hay estudiantes registrados</h3>
+                        <p class="text-muted mb-4">Comienza agregando el primer estudiante al sistema</p>
+                        <a asp-action="Create" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Agregar Primer Estudiante
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Búsqueda en tiempo real
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.student-card');
+
+            cards.forEach(card => {
+                const studentName = card.querySelector('.card-title').textContent.toLowerCase();
+                if (studentName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Switch entre vistas
+        document.getElementById('cardsViewBtn').addEventListener('click', function() {
+            document.getElementById('cardsView').classList.remove('d-none');
+            document.getElementById('tableView').classList.add('d-none');
+            this.classList.add('active');
+            document.getElementById('tableViewBtn').classList.remove('active');
+        });
+
+        document.getElementById('tableViewBtn').addEventListener('click', function() {
+            document.getElementById('tableView').classList.remove('d-none');
+            document.getElementById('cardsView').classList.add('d-none');
+            this.classList.add('active');
+            document.getElementById('cardsViewBtn').classList.remove('active');
+        });
+    </script>
+
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+            border-color: #007bff;
+        }
+
+        .student-avatar {
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+        }
+
+        .student-avatar-sm {
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+        }
+
+        .academic-info {
+            border-left: 4px solid #007bff;
+        }
+
+        .btn-group .btn.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    </style>
+}

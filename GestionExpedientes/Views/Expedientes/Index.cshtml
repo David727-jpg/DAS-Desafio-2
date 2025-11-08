@@ -1,0 +1,421 @@
+﻿@model IEnumerable<GestionExpedientes.Models.Expediente>
+
+@{
+    ViewData["Title"] = "Registro Académico";
+}
+
+<div class="container-fluid">
+    <!-- Header con Estadísticas -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-academic text-white" style="background: linear-gradient(45deg, #8e44ad, #3498db);">
+                <div class="card-body py-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold">📋 Registro Académico</h1>
+                            <p class="mb-0">Seguimiento integral del rendimiento estudiantil por materia</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="bg-white bg-opacity-25 rounded-pill px-4 py-2 d-inline-block">
+                                <h4 class="mb-0">@Model.Count()</h4>
+                                <small>Registros Académicos</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Control -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <a asp-action="Create" class="btn btn-success btn-lg">
+                                <i class="fas fa-plus-circle"></i> Nuevo Registro
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <select id="filterAlumno" class="form-select">
+                                        <option value="">👤 Todos los alumnos</option>
+                                        @foreach (var alumno in Model.Select(e => e.Alumno).Distinct().OrderBy(a => a.Nombre))
+                                        {
+                                            <option value="@alumno.AlumnoId">@alumno.NombreCompleto</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <select id="filterMateria" class="form-select">
+                                        <option value="">📚 Todas las materias</option>
+                                        @foreach (var materia in Model.Select(e => e.Materia).Distinct().OrderBy(m => m.Nombre))
+                                        {
+                                            <option value="@materia.MateriaId">@materia.Nombre</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <select id="filterNota" class="form-select">
+                                        <option value="">📊 Todas las notas</option>
+                                        <option value="90">⭐ Excelente (90-100)</option>
+                                        <option value="70">👍 Bueno (70-89)</option>
+                                        <option value="60">⚠️ Regular (60-69)</option>
+                                        <option value="0">❌ Bajo (0-59)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Vista Principal - Timeline Académico -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">📅 Línea de Tiempo Académica</h5>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary btn-sm active" id="viewTimeline">
+                                <i class="fas fa-timeline"></i> Timeline
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" id="viewTable">
+                                <i class="fas fa-table"></i> Tabla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Vista Timeline -->
+                    <div id="timelineView">
+                        <div class="academic-timeline">
+                            @{
+                                var expedientesOrdenados = Model.OrderBy(e => e.FechaInscripcion).ToList();
+                                var gruposPorSemestre = expedientesOrdenados.GroupBy(e => e.Semestre ?? "Sin semestre");
+                            }
+
+                            @foreach (var grupo in gruposPorSemestre)
+                            {
+                                <div class="timeline-semestre mb-5">
+                                    <div class="semestre-header bg-primary text-white rounded-pill px-4 py-2 d-inline-block mb-4">
+                                        <h6 class="mb-0">🎓 @grupo.Key</h6>
+                                    </div>
+
+                                    <div class="row">
+                                        @foreach (var expediente in grupo)
+                                        {
+                                            <div class="col-xl-6 col-lg-12 mb-3 expediente-card"
+                                                 data-alumno="@expediente.AlumnoId"
+                                                 data-materia="@expediente.MateriaId"
+                                                 data-nota="@expediente.NotaFinal">
+                                                <div class="card border-0 shadow-sm h-100 expediente-hover">
+                                                    <div class="card-body">
+                                                        <div class="row align-items-center">
+                                                            <div class="col-auto">
+                                                                <div class="nota-indicador @GetNotaClass(expediente.NotaFinal) rounded-circle d-flex align-items-center justify-content-center text-white"
+                                                                     style="width: 50px; height: 50px; font-weight: bold;">
+                                                                    @expediente.NotaFinal
+                                                                </div>
+                                                            </div>
+                                                            <div class="col">
+                                                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                                                    <h6 class="mb-0 fw-bold text-dark">@expediente.Alumno.NombreCompleto</h6>
+                                                                    <span class="badge @GetNotaBadgeClass(expediente.NotaFinal)">
+                                                                        @GetEstadoNota(expediente.NotaFinal)
+                                                                    </span>
+                                                                </div>
+                                                                <p class="text-muted mb-1">
+                                                                    <i class="fas fa-book me-2"></i>@expediente.Materia.Nombre
+                                                                </p>
+                                                                <small class="text-muted">
+                                                                    <i class="fas fa-calendar me-2"></i>@expediente.FechaInscripcion.ToString("dd/MM/yyyy")
+                                                                </small>
+                                                            </div>
+                                                        </div>
+
+                                                        @if (!string.IsNullOrEmpty(expediente.Observaciones))
+                                                        {
+                                                            <div class="mt-3 p-2 bg-light rounded">
+                                                                <small class="text-muted">
+                                                                    <i class="fas fa-comment me-2"></i>@expediente.Observaciones
+                                                                </small>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    <div class="card-footer bg-transparent border-0 pt-0">
+                                                        <div class="btn-group w-100" role="group">
+                                                            <a asp-action="Edit" asp-route-id="@expediente.ExpedienteId"
+                                                               class="btn btn-outline-warning btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                            </a>
+                                                            <a asp-action="Details" asp-route-id="@expediente.ExpedienteId"
+                                                               class="btn btn-outline-info btn-sm">
+                                                                <i class="fas fa-eye"></i>
+                                                            </a>
+                                                            <a asp-action="Delete" asp-route-id="@expediente.ExpedienteId"
+                                                               class="btn btn-outline-danger btn-sm">
+                                                                <i class="fas fa-trash"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Vista Tabla -->
+                    <div id="tableView" class="d-none">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Materia</th>
+                                        <th>Nota</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                        <th>Semestre</th>
+                                        <th>Observaciones</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.OrderBy(e => e.FechaInscripcion))
+                                    {
+                                        <tr class="expediente-row"
+                                            data-alumno="@item.AlumnoId"
+                                            data-materia="@item.MateriaId"
+                                            data-nota="@item.NotaFinal">
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <strong>@item.Alumno.NombreCompleto</strong>
+                                                </div>
+                                            </td>
+                                            <td>@item.Materia.Nombre</td>
+                                            <td>
+                                                <span class="badge @GetNotaBadgeClass(item.NotaFinal) fs-6">
+                                                    @item.NotaFinal
+                                                </span>
+                                            </td>
+                                            <td>@GetEstadoNota(item.NotaFinal)</td>
+                                            <td>@item.FechaInscripcion.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-secondary">@(item.Semestre ?? "N/A")</span>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Observaciones))
+                                                {
+                                                    <small class="text-muted">@item.Observaciones</small>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted fst-italic">Sin observaciones</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Edit" asp-route-id="@item.ExpedienteId" class="btn btn-outline-warning">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a asp-action="Details" asp-route-id="@item.ExpedienteId" class="btn btn-outline-info">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.ExpedienteId" class="btn btn-outline-danger">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumen Estadístico -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0">
+                <div class="card-body">
+                    <h5 class="mb-3">📈 Resumen Estadístico</h5>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-primary mb-1">@Model.Average(e => e.NotaFinal).ToString("F1")</h3>
+                                <small class="text-muted">Promedio General</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-success mb-1">@Model.Count(e => e.NotaFinal >= 70)</h3>
+                                <small class="text-muted">Aprobados</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-warning mb-1">@Model.Count(e => e.NotaFinal >= 60 && e.NotaFinal < 70)</h3>
+                                <small class="text-muted">Regulares</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div>
+                                <h3 class="text-danger mb-1">@Model.Count(e => e.NotaFinal < 60)</h3>
+                                <small class="text-muted">Reprobados</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    public string GetNotaClass(decimal nota)
+    {
+        if (nota >= 90) return "bg-success";
+        if (nota >= 70) return "bg-info";
+        if (nota >= 60) return "bg-warning";
+        return "bg-danger";
+    }
+
+    public string GetNotaBadgeClass(decimal nota)
+    {
+        if (nota >= 90) return "bg-success";
+        if (nota >= 70) return "bg-info";
+        if (nota >= 60) return "bg-warning";
+        return "bg-danger";
+    }
+
+    public string GetEstadoNota(decimal nota)
+    {
+        if (nota >= 90) return "Excelente";
+        if (nota >= 70) return "Bueno";
+        if (nota >= 60) return "Regular";
+        return "Bajo";
+    }
+}
+
+@section Scripts {
+    <script>
+        // Switch entre vistas
+        document.getElementById('viewTimeline').addEventListener('click', function() {
+            document.getElementById('timelineView').classList.remove('d-none');
+            document.getElementById('tableView').classList.add('d-none');
+            this.classList.add('active');
+            document.getElementById('viewTable').classList.remove('active');
+        });
+
+        document.getElementById('viewTable').addEventListener('click', function() {
+            document.getElementById('tableView').classList.remove('d-none');
+            document.getElementById('timelineView').classList.add('d-none');
+            this.classList.add('active');
+            document.getElementById('viewTimeline').classList.remove('active');
+        });
+
+        // Filtros combinados
+        function aplicarFiltros() {
+            const alumnoId = document.getElementById('filterAlumno').value;
+            const materiaId = document.getElementById('filterMateria').value;
+            const notaFiltro = document.getElementById('filterNota').value;
+
+            const cards = document.querySelectorAll('.expediente-card, .expediente-row');
+
+            cards.forEach(element => {
+                const cardAlumno = element.getAttribute('data-alumno');
+                const cardMateria = element.getAttribute('data-materia');
+                const cardNota = parseFloat(element.getAttribute('data-nota'));
+
+                const coincideAlumno = !alumnoId || cardAlumno === alumnoId;
+                const coincideMateria = !materiaId || cardMateria === materiaId;
+                let coincideNota = true;
+
+                if (notaFiltro) {
+                    const notaMin = parseInt(notaFiltro);
+                    coincideNota = notaFiltro === '0' ? cardNota < 60 :
+                                  cardNota >= notaMin && cardNota < (notaMin === 90 ? 101 : notaMin + 20);
+                }
+
+                if (coincideAlumno && coincideMateria && coincideNota) {
+                    element.style.display = element.classList.contains('expediente-row') ? 'table-row' : 'block';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+        }
+
+        // Event listeners para filtros
+        document.getElementById('filterAlumno').addEventListener('change', aplicarFiltros);
+        document.getElementById('filterMateria').addEventListener('change', aplicarFiltros);
+        document.getElementById('filterNota').addEventListener('change', aplicarFiltros);
+    </script>
+
+    <style>
+        .expediente-hover {
+            transition: all 0.3s ease;
+            border-left: 4px solid #007bff;
+        }
+
+            .expediente-hover:hover {
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+
+        .nota-indicador {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .academic-timeline {
+            position: relative;
+        }
+
+            .academic-timeline::before {
+                content: '';
+                position: absolute;
+                left: 30px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: linear-gradient(to bottom, #007bff, #6f42c1);
+                opacity: 0.3;
+            }
+
+        .timeline-semestre {
+            position: relative;
+            z-index: 1;
+        }
+
+        .semestre-header {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-group .btn.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    </style>
+}

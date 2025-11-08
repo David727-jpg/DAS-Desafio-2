@@ -1,0 +1,326 @@
+﻿@model IEnumerable<GestionExpedientes.Models.Materia>
+
+@{
+    ViewData["Title"] = "Catálogo Académico";
+}
+
+<div class="container-fluid">
+    <!-- Header para Materias -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-academic text-white" style="background: linear-gradient(45deg, #2c3e50, #3498db);">
+                <div class="card-body py-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold">📚 Catálogo Académico</h1>
+                            <p class="mb-0">Explora el plan de estudios y las materias disponibles</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="bg-white bg-opacity-25 rounded-pill px-4 py-2 d-inline-block">
+                                <h4 class="mb-0">@Model.Count()</h4>
+                                <small>Materias Registradas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros por Área -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="mb-0">🧩 Filtros por Área</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="btn-group w-100" role="group">
+                                <button type="button" class="btn btn-outline-primary active filter-btn" data-filter="all">
+                                    Todas
+                                </button>
+                                <button type="button" class="btn btn-outline-success filter-btn" data-filter="ciencias">
+                                    Ciencias
+                                </button>
+                                <button type="button" class="btn btn-outline-info filter-btn" data-filter="humanidades">
+                                    Humanidades
+                                </button>
+                                <button type="button" class="btn btn-outline-warning filter-btn" data-filter="tecnologia">
+                                    Tecnología
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Barra de Acciones -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <a asp-action="Create" class="btn btn-success btn-lg">
+                    <i class="fas fa-book-medical"></i> Nueva Materia
+                </a>
+                <div class="w-25">
+                    <input type="text" id="searchMaterias" class="form-control form-control-lg" placeholder="🔍 Buscar materia...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid de Materias -->
+    <div class="row" id="materiasGrid">
+        @foreach (var item in Model)
+        {
+            var area = GetAreaMateria(item.Nombre);
+            var icono = GetIconoMateria(item.Nombre);
+            var color = GetColorMateria(item.Nombre);
+
+            <div class="col-xl-4 col-lg-6 col-md-6 mb-4 materia-card" data-area="@area">
+                <div class="card materia-card-hover h-100 shadow-sm border-0">
+                    <div class="card-header bg-transparent border-0 pt-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="materia-icono rounded-circle d-flex align-items-center justify-content-center text-white"
+                                 style="background: @color; width: 70px; height: 70px; font-size: 1.8rem;">
+                                @icono
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-warning" asp-action="Edit" asp-route-id="@item.MateriaId">
+                                            <i class="fas fa-edit me-2"></i>Editar
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-info" asp-action="Details" asp-route-id="@item.MateriaId">
+                                            <i class="fas fa-eye me-2"></i>Detalles
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.MateriaId">
+                                            <i class="fas fa-trash me-2"></i>Eliminar
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <span class="badge @GetBadgeClass(area) rounded-pill">@area</span>
+                            <span class="badge bg-secondary rounded-pill ms-1">@item.Creditos Créditos</span>
+                        </div>
+
+                        <h4 class="card-title fw-bold text-dark mb-2">@item.Nombre</h4>
+
+                        @if (!string.IsNullOrEmpty(item.Codigo))
+                        {
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-hashtag me-2"></i>Código: @item.Codigo
+                            </p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(item.Descripcion))
+                        {
+                            <p class="card-text text-muted mb-3 descripcion-materia">
+                                @(item.Descripcion.Length > 100 ? item.Descripcion.Substring(0, 100) + "..." : item.Descripcion)
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="card-text text-muted mb-3 fst-italic">
+                                Sin descripción disponible
+                            </p>
+                        }
+                    </div>
+
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Estudiantes</small>
+                                <strong class="text-primary" style="font-size: 1.2rem;">
+                                    @item.Expedientes.Count
+                                </strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Promedio</small>
+                                <strong class="text-success" style="font-size: 1.2rem;">
+                                    @(item.Expedientes.Any() ? item.Expedientes.Average(e => e.NotaFinal).ToString("F1") : "N/A")
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <a asp-action="Details" asp-route-id="@item.MateriaId"
+                               class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-graduation-cap me-2"></i>Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Estado Vacío -->
+    @if (!Model.Any())
+    {
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <div class="card border-0">
+                    <div class="card-body py-5">
+                        <i class="fas fa-books fa-5x text-muted mb-4"></i>
+                        <h3 class="text-muted">No hay materias registradas</h3>
+                        <p class="text-muted mb-4">Comienza agregando la primera materia al catálogo</p>
+                        <a asp-action="Create" class="btn btn-primary btn-lg">
+                            <i class="fas fa-book-medical me-2"></i>Agregar Primera Materia
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    public string GetAreaMateria(string nombreMateria)
+    {
+        var ciencias = new[] { "matemática", "física", "química", "biología", "ciencia", "cálculo", "álgebra" };
+        var tecnologia = new[] { "programación", "computación", "informática", "tecnología", "software", "base de datos", "sistema" };
+        var humanidades = new[] { "historia", "literatura", "filosofía", "idioma", "arte", "música", "sociales", "geografía" };
+
+        nombreMateria = nombreMateria.ToLower();
+
+        if (ciencias.Any(p => nombreMateria.Contains(p))) return "Ciencias";
+        if (tecnologia.Any(p => nombreMateria.Contains(p))) return "Tecnología";
+        if (humanidades.Any(p => nombreMateria.Contains(p))) return "Humanidades";
+
+        return "General";
+    }
+
+    public string GetIconoMateria(string nombreMateria)
+    {
+        var area = GetAreaMateria(nombreMateria);
+        return area switch
+        {
+            "Ciencias" => "🔬",
+            "Tecnología" => "💻",
+            "Humanidades" => "📖",
+            _ => "📚"
+        };
+    }
+
+    public string GetColorMateria(string nombreMateria)
+    {
+        var area = GetAreaMateria(nombreMateria);
+        return area switch
+        {
+            "Ciencias" => "linear-gradient(45deg, #28a745, #20c997)",
+            "Tecnología" => "linear-gradient(45deg, #007bff, #6f42c1)",
+            "Humanidades" => "linear-gradient(45deg, #fd7e14, #e83e8c)",
+            _ => "linear-gradient(45deg, #6c757d, #495057)"
+        };
+    }
+
+    public string GetBadgeClass(string area)
+    {
+        return area switch
+        {
+            "Ciencias" => "bg-success",
+            "Tecnología" => "bg-primary",
+            "Humanidades" => "bg-warning",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+@section Scripts {
+    <script>
+        // Filtrado por área
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+                const cards = document.querySelectorAll('.materia-card');
+
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-area').toLowerCase() === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Búsqueda en tiempo real
+        document.getElementById('searchMaterias').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.materia-card');
+
+            cards.forEach(card => {
+                const materiaNombre = card.querySelector('.card-title').textContent.toLowerCase();
+                const materiaDesc = card.querySelector('.descripcion-materia')?.textContent.toLowerCase() || '';
+
+                if (materiaNombre.includes(searchTerm) || materiaDesc.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .materia-card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+            .materia-card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+            }
+
+        .materia-icono {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .descripcion-materia {
+            line-height: 1.5;
+            min-height: 48px;
+        }
+
+        .btn-group .btn.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .bg-gradient-academic {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+        }
+    </style>
+}

@@ -1,0 +1,201 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\alumnos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\alumnos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\expedientes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\expedientes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\materias\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\materias\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\alumnos\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\alumnos\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\views\\alumnos\\promedios.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\views\\alumnos\\promedios.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\controllers\\alumnoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\controllers\\alumnoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\controllers\\expedientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\controllers\\expedientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|c:\\users\\josed\\onedrive\\desktop\\desafio 2 das\\gestionexpedientes\\gestionexpedientes\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AF6EB440-FDCE-46DE-81EA-458635158DC7}|GestionExpedientes\\GestionExpedientes.csproj|solutionrelative:gestionexpedientes\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-08T06:26:27.114Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Materias\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Materias\\Index.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Materias\\Index.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Materias\\Index.cshtml",
+              "ViewState": "AgIAADgBAAAAAAAAAAAAAAMBAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T21:07:30.101Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Create.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Alumnos\\Create.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Create.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Alumnos\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T07:31:25.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Alumnos\\Index.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Index.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Alumnos\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIQAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T07:14:33.658Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Promedios.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Promedios.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Alumnos\\Promedios.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Alumnos\\Promedios.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Alumnos\\Promedios.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAHAAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T07:09:10.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Expedientes\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Expedientes\\Index.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Expedientes\\Index.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Expedientes\\Index.cshtml",
+              "ViewState": "AgIAADgBAAAAAAAAAAAAAFMBAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T03:50:54.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ExpedientesController.cs",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Controllers\\ExpedientesController.cs",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Controllers\\ExpedientesController.cs",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Controllers\\ExpedientesController.cs",
+              "RelativeToolTip": "GestionExpedientes\\Controllers\\ExpedientesController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAuwD4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T03:50:31.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "GestionExpedientes\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T04:14:07.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AlumnosController.cs",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Controllers\\AlumnosController.cs",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Controllers\\AlumnosController.cs",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Controllers\\AlumnosController.cs",
+              "RelativeToolTip": "GestionExpedientes\\Controllers\\AlumnosController.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAADwv7kAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T04:10:03.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "GestionExpedientes\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\josed\\OneDrive\\Desktop\\Desafio 2 DAS\\GestionExpedientes\\GestionExpedientes\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "GestionExpedientes\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T02:46:54.018Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
